@@ -58,6 +58,9 @@ def alternates():
 def switcher(lang):
  aria={'en':'Language','fr':'Langue','de':'Sprache','es':'Idioma'}[lang]
  return '<!-- language-switcher --><nav class="language-switcher" aria-label="'+aria+'">'+''.join(f'<a href="{url}" lang="{code}" hreflang="{code}"'+(' aria-current="page"' if code==lang else '')+'>'+LABELS[code]+'</a>' for code,url in URLS.items())+'</nav><!-- /language-switcher -->'
+for lang,description in {'fr': 'Analog Clock Radio sur iPad et iPhone avec une horloge analogique, la météo et des favoris programmables', 'de': 'Analog Clock Radio auf iPad und iPhone mit analoger Uhr, Wetter und programmierbaren Favoriten', 'es': 'Analog Clock Radio en iPad y iPhone con reloj analógico, tiempo y favoritos programables'}.items():
+ ATTRS[lang]['Analog Clock Radio on iPad and iPhone with an analog clock, weather, and programmable favorites']=description
+
 class Localize(HTMLParser):
  def __init__(self,lang,mapping):
   super().__init__(convert_charrefs=True);self.lang=lang;self.mapping=mapping;self.parts=[];self.raw=None;self.json_script=False;self.missing=set()
@@ -87,6 +90,8 @@ class Localize(HTMLParser):
    v=a.get('src','')
    if 'best-clock-radio-ipad-iphone' in v:
     a['src']=f'../assets/{self.lang}/best-devices.png';a['srcset']=f'../assets/{self.lang}/best-devices-small.png 700w, ../assets/{self.lang}/best-devices.png 1400w'
+   if 'assets/en/analog-devices' in v:
+    a['src']=f'../assets/{self.lang}/analog-devices.png';a['srcset']=f'../assets/{self.lang}/analog-devices-small.png 700w, ../assets/{self.lang}/analog-devices.png 1400w'
    for n,part in [(2,'2 iphone Podcast.png'),(3,'3 iphone Alarm.png'),(4,'4 iphone Alarm Sound.png')]:
     if part in v:a['src']=f'../assets/{self.lang}/iphone-{n}.png'
    if v=='../assets/app-store.png':a['src']=f'../assets/{self.lang}/app-store.svg'
