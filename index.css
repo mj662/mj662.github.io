@@ -49,3 +49,5 @@ header{flex-wrap:wrap}
 
 /* Explicit three-line names share a single, stable title area. */
 .hero-title-name{white-space:nowrap}
+
+.hero-devices-section .app-downloads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.hero-devices-section .app-download{width:auto;max-width:190px}.hero-devices-section .download-badge{width:100%;max-width:170px}.hero-devices-section .app-download strong{min-height:42px;display:flex;align-items:center;justify-content:center}

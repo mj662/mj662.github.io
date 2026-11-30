@@ -61,6 +61,13 @@ def switcher(lang):
 for lang,description in {'fr': 'Analog Clock Radio sur iPad et iPhone avec une horloge analogique, la météo et des favoris programmables', 'de': 'Analog Clock Radio auf iPad und iPhone mit analoger Uhr, Wetter und programmierbaren Favoriten', 'es': 'Analog Clock Radio en iPad y iPhone con reloj analógico, tiempo y favoritos programables'}.items():
  ATTRS[lang]['Analog Clock Radio on iPad and iPhone with an analog clock, weather, and programmable favorites']=description
 
+for lang,icon,download in [
+ ('fr','Icône de Analog Clock Radio','Télécharger Analog Clock Radio sur l’App Store'),
+ ('de','App-Symbol von Analog Clock Radio','Analog Clock Radio im App Store laden'),
+ ('es','Icono de Analog Clock Radio','Descargar Analog Clock Radio en el App Store')]:
+ ATTRS[lang]['Analog Clock Radio app icon']=icon
+ ATTRS[lang]['Download Analog Clock Radio on the App Store']=download
+
 class Localize(HTMLParser):
  def __init__(self,lang,mapping):
   super().__init__(convert_charrefs=True);self.lang=lang;self.mapping=mapping;self.parts=[];self.raw=None;self.json_script=False;self.missing=set()
