@@ -68,6 +68,9 @@ for lang,icon,download in [
  ATTRS[lang]['Analog Clock Radio app icon']=icon
  ATTRS[lang]['Download Analog Clock Radio on the App Store']=download
 
+for lang,description in {'fr':'Analog Clock Radio sur iPhone','de':'Analog Clock Radio auf dem iPhone','es':'Analog Clock Radio en iPhone'}.items():
+ ATTRS[lang]['Analog Clock Radio on iPhone']=description
+
 class Localize(HTMLParser):
  def __init__(self,lang,mapping):
   super().__init__(convert_charrefs=True);self.lang=lang;self.mapping=mapping;self.parts=[];self.raw=None;self.json_script=False;self.missing=set()
