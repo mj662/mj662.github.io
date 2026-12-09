@@ -25,11 +25,11 @@ class Page(HTMLParser):
  def handle_data(self,d):
   if self.json:json.loads(d);self.json_count+=1
   elif not self.raw:self.text+=d
-for lang,relative in [('en','index.html'),('fr','fr/index.html'),('de','de/index.html'),('es','es/index.html')]:
+for lang,relative in [('en','index.html'),('fr','fr/index.html'),('de','de/index.html'),('es','es/index.html'),('it','it/index.html'),('pl','pl/index.html'),('ja','ja/index.html')]:
  p=ROOT/relative;s=p.read_text();c=Page();c.feed(s)
  url=ORIGIN+('/' if lang=='en' else '/'+lang+'/')
  assert c.lang==lang and c.h1==1 and c.canonical==[url] and c.json_count==1
- assert c.alternates=={'en':ORIGIN+'/','fr':ORIGIN+'/fr/','de':ORIGIN+'/de/','es':ORIGIN+'/es/','x-default':ORIGIN+'/'}
+ assert c.alternates=={'en':ORIGIN+'/','fr':ORIGIN+'/fr/','de':ORIGIN+'/de/','es':ORIGIN+'/es/','it':ORIGIN+'/it/','pl':ORIGIN+'/pl/','ja':ORIGIN+'/ja/','x-default':ORIGIN+'/'}
  for u in c.links:
   parts=urlparse(u)
   if parts.scheme or not parts.path:continue
@@ -37,8 +37,12 @@ for lang,relative in [('en','index.html'),('fr','fr/index.html'),('de','de/index
   assert resolved.exists(),(p,u)
  if lang!='en':
   assert 'Pause slideshow' not in c.text and 'Skip to content' not in c.text
-  assert f'../assets/{lang}/best-devices.png' in s
-  assert all(f'../assets/{lang}/iphone-{n}.png' in s for n in [2,3,4])
+  if lang in ['fr','de','es']:
+   assert f'../assets/{lang}/best-devices.png' in s
+   assert all(f'../assets/{lang}/iphone-{n}.png' in s for n in [2,3,4])
+  assert f'../assets/{lang}/app-store.svg' in s
   assert 'data-pause-label' in s and 'data-play-label' in s
+ assert s.count('class="language-picker"')==1
+ assert s.count('hreflang=')==15
  print(relative+': language, canonical, alternates, schema, assets and links OK')
 ET.parse(ROOT/'sitemap.xml')

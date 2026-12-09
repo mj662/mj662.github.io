@@ -52,8 +52,8 @@ For support inquiries, please email enjoyableapps@gmail.com or use the support l
 
 ## Localized homepages
 
-The English homepage lives at `/`, with French at `/fr/`, German at `/de/`, and Spanish at `/es/`.
-All four include a visible language switcher, self-canonical URLs, reciprocal
+The English homepage lives at `/`, with French at `/fr/`, German at `/de/`, Spanish at `/es/`, Italian at `/it/`, Polish at `/pl/`, and Japanese at `/ja/`.
+All seven include a compact language popup menu, self-canonical URLs, reciprocal
 `hreflang` links and sitemap entries. The About page, full privacy policy and
 video currently remain in English; localized links label this explicitly.
 Beautiful Clock Radio screenshots currently use the English artwork.
@@ -75,9 +75,11 @@ translated play/pause labels from the generated pages. Commit the generated
 ### Automatic language selection
 
 `language-preference.js` detects language only on `/` and `/index.html`, using
-supported browser preferences (`en`, `fr`, `de`, `es`) with English fallback. A language
+supported browser preferences (`en`, `fr`, `de`, `es`, `it`, `pl`, `ja`) with English fallback. A language
 switcher click saves an explicit preference in localStorage, which takes priority
 on later visits to the default entry page. Direct `/fr/`, `/de/`, and `/es/` URLs remain in
 the requested language. If storage is blocked, switching still works and detection
 falls back to browser preferences. Query strings and anchors survive redirects.
 Verify with `node --test tests/language-preference.test.cjs`.
+
+Italian, Polish, and Japanese homepages use English screenshots until localized artwork is supplied. Their station-submission links open the existing English form. About and full privacy pages and the video remain in English, with links labeled accordingly. Translation sources and accessibility labels for each new language are in `translations/home-LANG.json` and `translations/attributes-LANG.json`.
