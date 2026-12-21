@@ -83,3 +83,5 @@ falls back to browser preferences. Query strings and anchors survive redirects.
 Verify with `node --test tests/language-preference.test.cjs`.
 
 Italian, Polish, and Japanese homepages use English screenshots until localized artwork is supplied. Their station-submission links open the existing English form. About and full privacy pages and the video remain in English, with links labeled accordingly. Translation sources and accessibility labels for each new language are in `translations/home-LANG.json` and `translations/attributes-LANG.json`.
+
+To feature another station, add an article to the Stations We Love grid in `index.html`, add its name and translated description to each homepage translation file, and rebuild the localized pages. The grid adds rows automatically.
