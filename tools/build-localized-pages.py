@@ -75,6 +75,16 @@ for lang in ['it','pl','ja']:
  ATTRS[lang]=json.loads((ROOT/f'translations/attributes-{lang}.json').read_text())
  DESCRIPTIONS[lang]=json.loads((ROOT/f'translations/home-{lang}.json').read_text())['Radio, podcasts, and music in a familiar clock radio for iPhone and iPad. Free to download.']
 
+for lang,description in {
+ 'fr':'Beautiful Clock Radio sur iPad et iPhone avec un ciel des Caraïbes en arrière-plan',
+ 'de':'Beautiful Clock Radio auf iPad und iPhone mit karibischem Himmel als Hintergrund',
+ 'es':'Beautiful Clock Radio en iPad y iPhone con un cielo caribeño de fondo',
+ 'it':'Beautiful Clock Radio su iPad e iPhone con un cielo caraibico sullo sfondo',
+ 'pl':'Beautiful Clock Radio na iPadzie i iPhonie z karaibskim niebem w tle',
+ 'ja':'カリブ海の空を背景にしたiPadとiPhoneのBeautiful Clock Radio',
+}.items():
+ ATTRS[lang]['Beautiful Clock Radio on iPad and iPhone with a Caribbean sky background']=description
+
 class Localize(HTMLParser):
  def __init__(self,lang,mapping):
   super().__init__(convert_charrefs=True);self.lang=lang;self.mapping=mapping;self.parts=[];self.raw=None;self.json_script=False;self.missing=set()
@@ -102,6 +112,8 @@ class Localize(HTMLParser):
   if tag=='a' and a.get('href')=='../stations.html':a['href']+='?lang='+(self.lang if self.lang in ['fr','de','es'] else 'en')
   if tag=='img':
    v=a.get('src','')
+   if 'assets/en/beautiful-devices' in v:
+    a['src']=f'../assets/{self.lang}/beautiful-devices.png';a['srcset']=f'../assets/{self.lang}/beautiful-devices-small.png 700w, ../assets/{self.lang}/beautiful-devices.png 1400w'
    if self.lang in ['fr','de','es'] and 'best-clock-radio-ipad-iphone' in v:
     a['src']=f'../assets/{self.lang}/best-devices.png';a['srcset']=f'../assets/{self.lang}/best-devices-small.png 700w, ../assets/{self.lang}/best-devices.png 1400w'
    if self.lang in ['fr','de','es'] and 'assets/en/analog-devices' in v:
@@ -126,6 +138,7 @@ class Localize(HTMLParser):
     data=json.loads(d)
     for node in data.get('@graph',[]):
      if node.get('@type')=='MobileApplication':
+      if node.get('@id')==ORIGIN+'/#beautiful-clock-radio':node['image']=f'{ORIGIN}/assets/{self.lang}/beautiful-devices.png'
       node['description']=DESCRIPTIONS[self.lang]
       node['offers']['description']=self.mapping['Optional in-app purchases.']
     data['@graph'].append({'@type':'WebPage','url':URLS[self.lang],'inLanguage':self.lang,'name':self.mapping['Best Clock Radio & Beautiful Clock Radio | iPhone & iPad']})

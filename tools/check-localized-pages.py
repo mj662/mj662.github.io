@@ -44,5 +44,8 @@ for lang,relative in [('en','index.html'),('fr','fr/index.html'),('de','de/index
   assert 'data-pause-label' in s and 'data-play-label' in s
  assert s.count('class="language-picker"')==1
  assert s.count('hreflang=')==15
+ beautiful=[i for i in c.imgs if 'beautiful-devices.png' in i.get('src','')]
+ assert len(beautiful)==2 and all(f'assets/{lang}/beautiful-devices.png' in i['src'] for i in beautiful)
+ assert all(i.get('width')=='1400' and i.get('height')=='1008' and f'assets/{lang}/beautiful-devices-small.png 700w' in i.get('srcset','') for i in beautiful)
  print(relative+': language, canonical, alternates, schema, assets and links OK')
 ET.parse(ROOT/'sitemap.xml')
