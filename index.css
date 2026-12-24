@@ -86,3 +86,10 @@ header{flex-wrap:wrap}
 @media (max-width: 650px) {
   .featured-station-grid { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* Short, visible answers for bedside and in-car listening. */
+.faq-section{max-width:1040px;margin:64px auto;padding:0 24px;scroll-margin-top:24px}
+.faq-section h2{font-family:"Alumni Sans",sans-serif;font-size:clamp(36px,4vw,52px);font-weight:700;line-height:1.15;margin:0 0 20px}
+.faq-item{padding:20px 0;border-top:1px solid #d8dee7}
+.faq-item h3{font-size:clamp(19px,2vw,23px);font-weight:600;line-height:1.4;margin:0 0 8px}
+.faq-item p{font-size:17px;line-height:1.65;margin:0;color:#454d59}
