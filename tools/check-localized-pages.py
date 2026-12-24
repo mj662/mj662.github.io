@@ -7,11 +7,13 @@ ROOT=Path(__file__).resolve().parents[1]
 ORIGIN='https://www.beautifulclockradio.com'
 class Page(HTMLParser):
  def __init__(self):
-  super().__init__();self.lang=None;self.h1=0;self.canonical=[];self.alternates={};self.links=[];self.raw=None;self.json=False;self.text='';self.json_count=0;self.imgs=[]
+  super().__init__();self.lang=None;self.h1=0;self.canonical=[];self.alternates={};self.links=[];self.raw=None;self.json=False;self.text='';self.json_count=0;self.imgs=[];self.metadata={};self.title='';self.in_title=False;self.schema=None
  def handle_starttag(self,t,attrs):
   a=dict(attrs)
   if t=='html':self.lang=a['lang']
   if t=='h1':self.h1+=1
+  if t=='title':self.in_title=True
+  if t=='meta':self.metadata[a.get('name') or a.get('property')]=a.get('content','')
   if t=='link' and a.get('rel')=='canonical':self.canonical.append(a['href'])
   if t=='link' and a.get('rel')=='alternate':self.alternates[a['hreflang']]=a['href']
   if t in ['img','script','a','link']:
@@ -21,14 +23,26 @@ class Page(HTMLParser):
   if 'srcset' in a:self.links.extend(x.strip().split()[0] for x in a['srcset'].split(','))
   if t=='script':self.raw=t;self.json=a.get('type')=='application/ld+json'
  def handle_endtag(self,t):
+  if t=='title':self.in_title=False
   if t==self.raw:self.raw=None;self.json=False
  def handle_data(self,d):
-  if self.json:json.loads(d);self.json_count+=1
+  if self.in_title:self.title+=d
+  if self.json:self.schema=json.loads(d);self.json_count+=1
   elif not self.raw:self.text+=d
 for lang,relative in [('en','index.html'),('fr','fr/index.html'),('de','de/index.html'),('es','es/index.html'),('it','it/index.html'),('pl','pl/index.html'),('ja','ja/index.html')]:
  p=ROOT/relative;s=p.read_text();c=Page();c.feed(s)
  url=ORIGIN+('/' if lang=='en' else '/'+lang+'/')
  assert c.lang==lang and c.h1==1 and c.canonical==[url] and c.json_count==1
+ for name in ['Best Clock Radio','Beautiful Clock Radio','Analog Clock Radio']:
+  assert name in c.title,(lang,'title',name)
+  for key in ['description','og:title','og:description','twitter:title','twitter:description']:
+   assert name in c.metadata[key],(lang,key,name)
+ apps={node['name']:node for node in c.schema['@graph'] if node.get('@type')=='MobileApplication'}
+ assert set(apps)=={'Best Clock Radio','Beautiful Clock Radio','Analog Clock Radio'}
+ analog=apps['Analog Clock Radio']
+ assert analog['@id']==ORIGIN+'/#analog-clock-radio' and analog['url']=='https://apps.apple.com/app/id6835701911'
+ assert analog['operatingSystem']=='iOS, iPadOS' and analog['offers']['price']=='0' and analog['description']
+ assert (ROOT/unquote(urlparse(analog['image']).path).lstrip('/')).exists()
  assert c.alternates=={'en':ORIGIN+'/','fr':ORIGIN+'/fr/','de':ORIGIN+'/de/','es':ORIGIN+'/es/','it':ORIGIN+'/it/','pl':ORIGIN+'/pl/','ja':ORIGIN+'/ja/','x-default':ORIGIN+'/'}
  for u in c.links:
   parts=urlparse(u)
