@@ -34,9 +34,7 @@
   "Make each favorite button your own: press and hold to program a station, podcast, music, or soothing sound, then tap to play. Beautiful Clock Radio has six programmable buttons on iPhone and eight on iPad.": "お気に入りボタンを自由に設定。長押しして局、ポッドキャスト、音楽、リラックスできる音を登録し、タップして再生できます。Beautiful Clock RadioにはiPhoneで6個、iPadで8個の設定可能なボタンがあります。",
   "Free download with optional in-app purchases. PhotoSets are sold separately. Live weather and automatic station updates are included for the first six months; continued access requires an optional subscription. Core clock radio features do not require a subscription.": "無料でダウンロードでき、任意のアプリ内課金があります。PhotoSetsは別売りです。リアルタイムの天気とラジオ局の自動更新は最初の6か月間利用でき、その後も利用するには任意のサブスクリプションが必要です。クロックラジオの基本機能にサブスクリプションは必要ありません。",
   "Take your listening along": "いつものリスニングを、一緒に",
-  "Enjoy radio, podcasts, and music with CarPlay in Best Clock Radio and Beautiful Clock Radio. Bring your everyday listening from your bedside to your next drive.": "Best Clock RadioとBeautiful Clock RadioのCarPlay機能で、ラジオ、ポッドキャスト、音楽を楽しめます。ベッドサイドで聴いていた番組を、次のドライブにも連れていきましょう。",
   "At home or on the go.": "家でも、外出先でも。",
-  "Connect your iPhone to a compatible CarPlay vehicle or receiver, then open your clock radio app on the CarPlay display.": "iPhoneをCarPlay対応の車やレシーバーに接続し、CarPlay画面でクロックラジオアプリを開いてください。",
   "CarPlay requires a compatible vehicle or receiver and iPhone. Apple Music catalog playback requires a separate Apple Music subscription.": "CarPlayには対応する車またはレシーバーとiPhoneが必要です。Apple Musicのカタログ再生には別途Apple Musicのサブスクリプションが必要です。",
   "View on the App Store →": "App Storeで見る →",
   "Simple by design. Personal by origin.": "シンプルなデザインに、個人の体験を。",
@@ -121,9 +119,15 @@
   "A CarPlay radio app for your daily drive": "毎日のドライブに使えるCarPlayラジオアプリ",
   "Frequently asked questions": "よくある質問",
   "How do I wake up to a live radio station on iPhone?": "iPhoneで生放送のラジオを目覚ましにするには？",
-  "Save a live radio station to a programmable favorite, then choose it in the app’s alarm settings and set your wake-up time. Keep the app open and connected to the internet for the radio alarm, and allow notifications for the backup alarm.": "生放送のラジオ局を設定可能なお気に入りに保存し、アプリのアラーム設定でその局を選んで起床時刻を設定します。ラジオで起きるには、アプリを開いたままインターネットに接続してください。予備のアラーム用に通知も許可してください。",
   "Does it work with CarPlay?": "CarPlayに対応していますか？",
-  "Best Clock Radio and Beautiful Clock Radio support CarPlay. Connect your iPhone to a compatible vehicle or receiver, then open the app on the CarPlay display to listen to radio, podcasts, and music.": "Best Clock RadioとBeautiful Clock RadioはCarPlayに対応しています。iPhoneを対応する車やレシーバーに接続し、CarPlay画面でアプリを開くと、ラジオ、ポッドキャスト、音楽を楽しめます。",
   "Can I use it as a nightstand clock?": "ベッドサイドの時計として使えますか？",
-  "Yes. Keep the app open on your iPhone or iPad to display the time beside your bed. AutoDim softens the display at night, and the sleep timer lets you wind down with your favorite station before playback stops.": "はい。iPhoneやiPadでアプリを開いたままにすると、ベッドサイドに時刻を表示できます。AutoDimは夜に画面を暗くし、スリープタイマーを使えば、お気に入りの局を聴きながらくつろいだ後に再生を停止できます。"
+  "Our apps use fixed, non-scrolling radio buttons that are easy to find. Tap a radio button to play radio, a podcast, soothing sounds, or music; tap it again to stop. The interface is designed to make listening as simple as possible.": "アプリのラジオボタンは、スクロールせずに見つけられる固定配置です。ボタンをタップするとラジオ、ポッドキャスト、心地よい音や音楽を再生し、もう一度タップすると停止します。できるだけ簡単に聴けるインターフェイスを目指しています。",
+  "Save the radio station of your choice to one of the radio buttons, then choose it in the app’s alarm settings and set your wake-up time. Keep the app open and connected to the internet for the radio alarm, and allow notifications for the backup alarm.": "好きなラジオ局をラジオボタンのひとつに保存し、アプリのアラーム設定でその局を選んで起床時刻を設定します。ラジオで起きるには、アプリを開いたままインターネットに接続してください。予備のアラーム用に通知も許可してください。",
+  "Yes. Best Clock Radio and Beautiful Clock Radio bring the same simple radio buttons to CarPlay. Your saved radio button presets appear on the CarPlay display without scrolling. Touch a button to play a radio station, podcast, or Apple Music playlist; touch it again to stop.": "はい。Best Clock RadioとBeautiful Clock Radioは、同じシンプルなラジオボタンをCarPlayでも使えます。保存したラジオボタンがCarPlay画面に表示され、スクロールは不要です。ボタンをタップするとラジオ局、ポッドキャスト、Apple Musicのプレイリストを再生し、もう一度タップすると停止します。",
+  "Yes. The apps are designed to be bedside clock radios. AutoSleep slowly fades the radio off after a set time each night, while AutoDim dims the screen so you can sleep. Keep the app open on your iPhone or iPad for the clock display.": "はい。アプリはベッドサイドのクロックラジオとして設計されています。AutoSleepは毎晩、設定した時間が過ぎるとラジオの音量を徐々に下げて停止します。AutoDimは眠りやすいように画面を暗くします。時計を表示するには、iPhoneやiPadでアプリを開いたままにしてください。",
+  "We designed the apps around simple radio buttons: tap once to play, tap again to stop. Best Clock Radio and Beautiful Clock Radio carry that same simplicity into CarPlay, with your saved presets right where you can find them.": "アプリの基本はシンプルなラジオボタンです。1回タップして再生し、もう一度タップして停止します。Best Clock RadioとBeautiful Clock Radioは、CarPlayにもこの使いやすさを取り入れ、保存したボタンをすぐ見つけられるようにしています。",
+  "Your saved radio button presets appear on CarPlay without scrolling through menus. Simply touch a button to play your radio station, podcast, or Apple Music playlist, and touch it again to stop.": "保存したラジオボタンがCarPlayに表示されるので、メニューをスクロールする必要はありません。ボタンをタップするだけでラジオ局、ポッドキャスト、Apple Musicのプレイリストを再生し、もう一度タップすると停止します。",
+  "Watch our demo video": "デモ動画を見る（英語）",
+  "Contact support for more details": "詳しくはサポートへお問い合わせください",
+  "·": "·"
 }

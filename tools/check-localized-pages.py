@@ -36,6 +36,10 @@ for lang,relative in [('en','index.html'),('fr','fr/index.html'),('de','de/index
  p=ROOT/relative;s=p.read_text();c=Page();c.feed(s)
  url=ORIGIN+('/' if lang=='en' else '/'+lang+'/')
  assert c.lang==lang and c.h1==1 and c.canonical==[url] and c.json_count==1
+ assert c.metadata.get('apple-itunes-app')=='app-id=442148386',(lang,'Safari app banner')
+ icons=[i for i in c.imgs if i.get('width')=='64' and i.get('src','').endswith(('best-app-icon.jpg','beautiful-app-icon.jpg','analog-app-icon.png'))]
+ assert len(icons)==3 and all(i.get('alt','').strip() for i in icons),(lang,'app icon alternatives')
+ assert 'id="demo-video"' in s and 'id="support"' in s and 'href="#demo-video"' in s and 'href="#support"' in s,(lang,'FAQ help links')
  assert any('CarPlay' in h for h in c.headings),(lang,'CarPlay heading')
  assert any('iPhone' in h and 'iPad' in h for h in c.headings),(lang,'device app heading')
  bedside={'en':'bedside','fr':'chevet','de':'Nachttisch','es':'mesita de noche','it':'comodino','pl':'stolik nocny','ja':'ベッドサイド'}[lang]
