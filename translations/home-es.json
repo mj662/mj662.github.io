@@ -11,7 +11,6 @@
   "Optional in-app purchases.": "Compras opcionales dentro de la app.",
   "Pause slideshow": "Pausar presentación",
   "Best Clock Radio Demo Video": "Vídeo de presentación de Best Clock Radio (en inglés)",
-  "Wake Up to Your Favorite Content": "Despierta con tus programas favoritos",
   "5 Customizable Alarms": "5 alarmas personalizables",
   "Wake up to your favorite podcast, news radio, or sports radio station using any of the 5 customizable alarms.": "Despierta con tu podcast o tu emisora de noticias o deportes favorita gracias a cinco alarmas personalizables.",
   "News and Sports Radio": "Radio de noticias y deportes",
@@ -22,7 +21,6 @@
   "Learn why simple controls matter": "Descubre por qué importa la sencillez (en inglés)",
   ".": ".",
   "More ways to listen": "Más formas de escuchar",
-  "Radio, podcasts, and your music.": "Radio, podcasts y tu música.",
   "Best Clock Radio and Beautiful Clock Radio bring your everyday listening together with familiar, programmable favorites.": "Best Clock Radio y Beautiful Clock Radio reúnen lo que escuchas cada día con botones de favoritos familiares y programables.",
   "Apple Music": "Apple Music",
   "Listen to songs, albums, and playlists on Apple Music using the apps’ music integration. With your permission, access your music library and choose music you enjoy.": "Escucha canciones, álbumes y listas de reproducción en Apple Music mediante la integración musical de las apps. Con tu permiso, accede a tu biblioteca musical y elige lo que te gusta.",
@@ -36,7 +34,6 @@
   "Make each favorite button your own: press and hold to program a station, podcast, music, or soothing sound, then tap to play. Beautiful Clock Radio has six programmable buttons on iPhone and eight on iPad.": "Personaliza cada botón favorito: mantenlo pulsado para elegir una emisora, un podcast, música o un sonido relajante y después tócalo para reproducirlo. Beautiful Clock Radio ofrece seis botones programables en iPhone y ocho en iPad.",
   "Free download with optional in-app purchases. PhotoSets are sold separately. Live weather and automatic station updates are included for the first six months; continued access requires an optional subscription. Core clock radio features do not require a subscription.": "Descarga gratuita con compras opcionales dentro de la app. Los PhotoSets se venden por separado. El tiempo en directo y las actualizaciones automáticas de emisoras están incluidos durante los primeros seis meses; después se necesita una suscripción opcional para seguir utilizándolos. Las funciones básicas del radiodespertador no requieren suscripción.",
   "Take your listening along": "Lleva contigo lo que escuchas",
-  "Your favorites. Now on the road.": "Tus favoritos. Ahora también en la carretera.",
   "Enjoy radio, podcasts, and music with CarPlay in Best Clock Radio and Beautiful Clock Radio. Bring your everyday listening from your bedside to your next drive.": "Disfruta de radio, podcasts y música con CarPlay en Best Clock Radio y Beautiful Clock Radio. Lleva lo que escuchas cada día desde tu mesita de noche hasta tu próximo viaje.",
   "At home or on the go.": "En casa o donde vayas.",
   "Connect your iPhone to a compatible CarPlay vehicle or receiver, then open your clock radio app on the CarPlay display.": "Conecta tu iPhone a un vehículo o receptor compatible con CarPlay y abre tu app de radiodespertador en la pantalla de CarPlay.",
@@ -118,5 +115,8 @@
   "Independent electronic radio from Tulum, with house music and guest DJ sets.": "Radio electrónica independiente de Tulum, con house y sesiones de DJs invitados.",
   "Radio Città Anni 80": "Radio Città Anni 80",
   "Italian web radio celebrating the music and memories of the 1980s.": "Radio italiana en línea que celebra la música y los recuerdos de los años 80.",
-  "Best Clock Radio, Beautiful Clock Radio & Analog Clock Radio | iPhone & iPad": "Best Clock Radio, Beautiful Clock Radio y Analog Clock Radio | iPhone y iPad"
+  "Clock Radio App for iPhone & iPad | Best Clock Radio, Beautiful Clock Radio & Analog Clock Radio": "App de radiodespertador para iPhone y iPad | Best Clock Radio, Beautiful Clock Radio y Analog Clock Radio",
+  "Clock radio apps for iPhone and iPad": "Apps de radiodespertador para iPhone y iPad",
+  "Your bedside alarm clock radio": "Tu radiodespertador de mesita de noche",
+  "A CarPlay radio app for your daily drive": "Una app de radio CarPlay para tus viajes"
 }

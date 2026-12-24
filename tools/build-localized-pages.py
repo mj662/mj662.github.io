@@ -76,12 +76,12 @@ for lang in ['it','pl','ja']:
  DESCRIPTIONS[lang]=json.loads((ROOT/f'translations/home-{lang}.json').read_text())['Radio, podcasts, and music in a familiar clock radio for iPhone and iPad. Free to download.']
 
 DESCRIPTIONS.update({
- 'fr':'Best Clock Radio, Beautiful Clock Radio et Analog Clock Radio pour iPhone et iPad. Radio, podcasts, Apple Music, favoris programmables, alarmes et minuterie de sommeil.',
- 'de':'Best Clock Radio, Beautiful Clock Radio und Analog Clock Radio für iPhone und iPad. Radio, Podcasts, Apple Music, Favoriten, Wecker und Einschlaftimer.',
- 'es':'Best Clock Radio, Beautiful Clock Radio y Analog Clock Radio para iPhone y iPad. Radio, podcasts, Apple Music, favoritos, alarmas y temporizador de apagado.',
- 'it':'Best Clock Radio, Beautiful Clock Radio e Analog Clock Radio per iPhone e iPad. Radio, podcast, Apple Music, preferiti, sveglie e timer di spegnimento.',
- 'pl':'Best Clock Radio, Beautiful Clock Radio i Analog Clock Radio na iPhone’a i iPada. Radio, podcasty, Apple Music, ulubione, alarmy i wyłącznik czasowy.',
- 'ja':'iPhoneとiPad向けのBest Clock Radio、Beautiful Clock Radio、Analog Clock Radio。ラジオ、ポッドキャスト、Apple Music、設定可能なお気に入り、アラーム、スリープタイマー。',
+ "fr": "Apps radio-réveil de chevet pour iPhone et iPad, radio CarPlay, podcasts et musique. Découvrez Best Clock Radio, Beautiful Clock Radio et Analog Clock Radio.",
+ "de": "Radiowecker-Apps für iPhone und iPad: am Bett oder als CarPlay-Radio unterwegs. Best Clock Radio, Beautiful Clock Radio und Analog Clock Radio.",
+ "es": "Apps de radiodespertador de mesita de noche para iPhone y iPad, radio CarPlay, podcasts y música. Best Clock Radio, Beautiful Clock Radio y Analog Clock Radio.",
+ "it": "App radiosveglia da comodino per iPhone e iPad, radio CarPlay, podcast e musica. Scopri Best Clock Radio, Beautiful Clock Radio e Analog Clock Radio.",
+ "pl": "Aplikacje radiobudzika na iPhone’a i iPada, na stolik nocny i do słuchania radia w CarPlay. Best Clock Radio, Beautiful Clock Radio i Analog Clock Radio.",
+ "ja": "iPhoneとiPadをベッドサイドのラジオ目覚まし時計に。CarPlayラジオ、ポッドキャスト、音楽も楽しめます。Best Clock Radio、Beautiful Clock Radio、Analog Clock Radioをご覧ください。"
 })
 ANALOG_DESCRIPTIONS={
  'fr':'Radio-réveil analogique pour iPhone et iPad avec favoris programmables, radio, podcasts, Apple Music, météo, alarmes, AutoDim et minuterie de sommeil.',
@@ -113,7 +113,7 @@ class Localize(HTMLParser):
    kind=a.get('name') or a.get('property')
    if kind in ['description','og:description','twitter:description']:a['content']=DESCRIPTIONS[self.lang]
    if kind=='og:url':a['content']=URLS[self.lang]
-   if kind in ['og:title','twitter:title']:a['content']=self.mapping['Best Clock Radio, Beautiful Clock Radio & Analog Clock Radio | iPhone & iPad']
+   if kind in ['og:title','twitter:title']:a['content']=self.mapping['Clock Radio App for iPhone & iPad | Best Clock Radio, Beautiful Clock Radio & Analog Clock Radio']
   if tag=='link' and a.get('rel')=='canonical':a['href']=URLS[self.lang]
   for key in ['alt','title','aria-label','aria-roledescription']:
    if key in a and a[key]:
@@ -159,7 +159,7 @@ class Localize(HTMLParser):
       node['description']=ANALOG_DESCRIPTIONS[self.lang] if node.get('name')=='Analog Clock Radio' else DESCRIPTIONS[self.lang]
       if node.get('name')=='Analog Clock Radio' and self.lang in ['fr','de','es']:node['image']=f'{ORIGIN}/assets/{self.lang}/analog-devices.png'
       node['offers']['description']=self.mapping['Optional in-app purchases.']
-    data['@graph'].append({'@type':'WebPage','url':URLS[self.lang],'inLanguage':self.lang,'name':self.mapping['Best Clock Radio, Beautiful Clock Radio & Analog Clock Radio | iPhone & iPad']})
+    data['@graph'].append({'@type':'WebPage','url':URLS[self.lang],'inLanguage':self.lang,'name':self.mapping['Clock Radio App for iPhone & iPad | Best Clock Radio, Beautiful Clock Radio & Analog Clock Radio']})
     d=json.dumps(data,ensure_ascii=False,indent=2)
    self.parts.append(d);return
   normalized=' '.join(d.split())

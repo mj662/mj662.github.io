@@ -11,7 +11,6 @@
   "Optional in-app purchases.": "任意のアプリ内課金があります。",
   "Pause slideshow": "スライドショーを一時停止",
   "Best Clock Radio Demo Video": "Best Clock Radio 紹介動画（英語）",
-  "Wake Up to Your Favorite Content": "お気に入りの番組で目覚めよう",
   "5 Customizable Alarms": "カスタマイズできる5つのアラーム",
   "Wake up to your favorite podcast, news radio, or sports radio station using any of the 5 customizable alarms.": "5つのアラームを設定して、お気に入りのポッドキャスト、ニュース、スポーツのラジオ局で目覚めましょう。",
   "News and Sports Radio": "ニュースとスポーツのラジオ",
@@ -22,7 +21,6 @@
   "Learn why simple controls matter": "シンプルな操作が大切な理由（英語）",
   ".": "。",
   "More ways to listen": "聴き方が、もっと広がる",
-  "Radio, podcasts, and your music.": "ラジオも、ポッドキャストも、好きな音楽も。",
   "Best Clock Radio and Beautiful Clock Radio bring your everyday listening together with familiar, programmable favorites.": "Best Clock RadioとBeautiful Clock Radioは、設定できる使い慣れたお気に入りボタンで、毎日のリスニングをひとつにまとめます。",
   "Apple Music": "Apple Music",
   "Listen to songs, albums, and playlists on Apple Music using the apps’ music integration. With your permission, access your music library and choose music you enjoy.": "アプリの音楽連携機能で、Apple Musicの曲、アルバム、プレイリストをお楽しみください。許可をいただいたうえでミュージックライブラリにアクセスし、好きな音楽を選べます。",
@@ -36,7 +34,6 @@
   "Make each favorite button your own: press and hold to program a station, podcast, music, or soothing sound, then tap to play. Beautiful Clock Radio has six programmable buttons on iPhone and eight on iPad.": "お気に入りボタンを自由に設定。長押しして局、ポッドキャスト、音楽、リラックスできる音を登録し、タップして再生できます。Beautiful Clock RadioにはiPhoneで6個、iPadで8個の設定可能なボタンがあります。",
   "Free download with optional in-app purchases. PhotoSets are sold separately. Live weather and automatic station updates are included for the first six months; continued access requires an optional subscription. Core clock radio features do not require a subscription.": "無料でダウンロードでき、任意のアプリ内課金があります。PhotoSetsは別売りです。リアルタイムの天気とラジオ局の自動更新は最初の6か月間利用でき、その後も利用するには任意のサブスクリプションが必要です。クロックラジオの基本機能にサブスクリプションは必要ありません。",
   "Take your listening along": "いつものリスニングを、一緒に",
-  "Your favorites. Now on the road.": "お気に入りを、ドライブにも。",
   "Enjoy radio, podcasts, and music with CarPlay in Best Clock Radio and Beautiful Clock Radio. Bring your everyday listening from your bedside to your next drive.": "Best Clock RadioとBeautiful Clock RadioのCarPlay機能で、ラジオ、ポッドキャスト、音楽を楽しめます。ベッドサイドで聴いていた番組を、次のドライブにも連れていきましょう。",
   "At home or on the go.": "家でも、外出先でも。",
   "Connect your iPhone to a compatible CarPlay vehicle or receiver, then open your clock radio app on the CarPlay display.": "iPhoneをCarPlay対応の車やレシーバーに接続し、CarPlay画面でクロックラジオアプリを開いてください。",
@@ -118,5 +115,8 @@
   "Independent electronic radio from Tulum, with house music and guest DJ sets.": "トゥルム発の独立系電子音楽ラジオ。ハウスやゲストDJのセットを届けます。",
   "Radio Città Anni 80": "Radio Città Anni 80",
   "Italian web radio celebrating the music and memories of the 1980s.": "1980年代の音楽と思い出を届けるイタリアのインターネットラジオ。",
-  "Best Clock Radio, Beautiful Clock Radio & Analog Clock Radio | iPhone & iPad": "Best Clock Radio・Beautiful Clock Radio・Analog Clock Radio | iPhone・iPad"
+  "Clock Radio App for iPhone & iPad | Best Clock Radio, Beautiful Clock Radio & Analog Clock Radio": "iPhone・iPad用クロックラジオアプリ | Best Clock Radio・Beautiful Clock Radio・Analog Clock Radio",
+  "Clock radio apps for iPhone and iPad": "iPhoneとiPadのクロックラジオアプリ",
+  "Your bedside alarm clock radio": "ベッドサイドのラジオ目覚まし時計",
+  "A CarPlay radio app for your daily drive": "毎日のドライブに使えるCarPlayラジオアプリ"
 }

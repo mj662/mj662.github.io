@@ -7,12 +7,13 @@ ROOT=Path(__file__).resolve().parents[1]
 ORIGIN='https://www.beautifulclockradio.com'
 class Page(HTMLParser):
  def __init__(self):
-  super().__init__();self.lang=None;self.h1=0;self.canonical=[];self.alternates={};self.links=[];self.raw=None;self.json=False;self.text='';self.json_count=0;self.imgs=[];self.metadata={};self.title='';self.in_title=False;self.schema=None
+  super().__init__();self.lang=None;self.h1=0;self.canonical=[];self.alternates={};self.links=[];self.raw=None;self.json=False;self.text='';self.json_count=0;self.imgs=[];self.metadata={};self.title='';self.in_title=False;self.schema=None;self.headings=[];self.in_h2=False
  def handle_starttag(self,t,attrs):
   a=dict(attrs)
   if t=='html':self.lang=a['lang']
   if t=='h1':self.h1+=1
   if t=='title':self.in_title=True
+  if t=='h2':self.in_h2=True;self.headings.append('')
   if t=='meta':self.metadata[a.get('name') or a.get('property')]=a.get('content','')
   if t=='link' and a.get('rel')=='canonical':self.canonical.append(a['href'])
   if t=='link' and a.get('rel')=='alternate':self.alternates[a['hreflang']]=a['href']
@@ -24,15 +25,22 @@ class Page(HTMLParser):
   if t=='script':self.raw=t;self.json=a.get('type')=='application/ld+json'
  def handle_endtag(self,t):
   if t=='title':self.in_title=False
+  if t=='h2':self.in_h2=False
   if t==self.raw:self.raw=None;self.json=False
  def handle_data(self,d):
   if self.in_title:self.title+=d
+  if self.in_h2:self.headings[-1]+=d
   if self.json:self.schema=json.loads(d);self.json_count+=1
   elif not self.raw:self.text+=d
 for lang,relative in [('en','index.html'),('fr','fr/index.html'),('de','de/index.html'),('es','es/index.html'),('it','it/index.html'),('pl','pl/index.html'),('ja','ja/index.html')]:
  p=ROOT/relative;s=p.read_text();c=Page();c.feed(s)
  url=ORIGIN+('/' if lang=='en' else '/'+lang+'/')
  assert c.lang==lang and c.h1==1 and c.canonical==[url] and c.json_count==1
+ assert any('CarPlay' in h for h in c.headings),(lang,'CarPlay heading')
+ assert any('iPhone' in h and 'iPad' in h for h in c.headings),(lang,'device app heading')
+ bedside={'en':'bedside','fr':'chevet','de':'Nachttisch','es':'mesita de noche','it':'comodino','pl':'stolik nocny','ja':'ベッドサイド'}[lang]
+ assert any(bedside.casefold() in h.casefold() for h in c.headings) and (bedside.casefold() in c.metadata['description'].casefold() or lang=='de' and 'am Bett' in c.metadata['description']),(lang,'bedside heading and description')
+ assert 'CarPlay' in c.metadata['description'] and not c.title.startswith('Best Clock Radio'),(lang,'search metadata')
  for name in ['Best Clock Radio','Beautiful Clock Radio','Analog Clock Radio']:
   assert name in c.title,(lang,'title',name)
   for key in ['description','og:title','og:description','twitter:title','twitter:description']:
